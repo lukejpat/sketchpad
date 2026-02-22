@@ -2,18 +2,21 @@ const INIT_SIZE = 16;
 
 function load() {
     const container = document.querySelector(".container");
-    let contDim = 500
-    container.style.width = `${contDim}px`;
-    container.style.height = `${contDim}px`;
-    let divs = createGrid(INIT_SIZE, contDim, container);
+    let containerDim = 500
+    container.style.width = `${containerDim}px`;
+    container.style.height = `${containerDim}px`;
+
+    createGrid(INIT_SIZE, containerDim, container);
     
     container.addEventListener("mouseover",changeGridColour)
+    
+    const changeGridButton = document.querySelector(".changeGrid");
+    changeGridButton.addEventListener("click", function() {changeGridSize(container, containerDim)});
 
 }
 
 function createGrid(elementNo, containerDim, containerRef) {
     let divRef;
-    let divArray = [];
     let divDim = 0;
     let elementDim = Math.floor(containerDim/elementNo);
     containerDim = elementDim * elementNo;
@@ -24,21 +27,38 @@ function createGrid(elementNo, containerDim, containerRef) {
     containerRef.style.height = `${containerDim}px`;
     for (let i=0; i < elementNo**2; i++) {
         divRef = document.createElement("div");
-        divArray.push(divRef);
         divDim = containerDim/elementNo;
-        divArray[i].style.height = `${elementDim}px`;
-        divArray[i].style.width = `${elementDim}px`;
-        divArray[i].style.backgroundColor = "rgb(255, 185, 196)"; 
-        divArray[i].style.opacity = "0.0"
+        divRef.style.height = `${elementDim}px`;
+        divRef.style.width = `${elementDim}px`;
+        divRef.style.backgroundColor = "rgb(255, 185, 196)"; 
+        divRef.style.opacity = "0.0"
 
-        containerRef.appendChild(divArray[i]);
+        containerRef.appendChild(divRef);
 
     }
-    return divArray;
 }
 
 function changeGridColour(event) {
  
     event.target.style.opacity = (event.target.style.opacity*100 + 10)/100;
 }
+
+function changeGridSize(container, containerDim) {
+    let newGridSize = prompt("Please enter a number of grid elements - 1-100");
+    newGridSize = parseInt(newGridSize);
+    if (Number.isInteger(newGridSize)) {
+        if (newGridSize <= 100 && newGridSize > 0) {
+            clearGrid(container);
+            createGrid(newGridSize, containerDim, container, divArray);
+        }
+    } else {
+        prompt("Not a valid input")
+    }
+}
 load();
+
+function clearGrid(container) {
+    while (container.firstChild) {
+        container.removeChild(container.lastChild);
+    }
+}
