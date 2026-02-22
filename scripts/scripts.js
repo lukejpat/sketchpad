@@ -7,6 +7,7 @@ function load() {
     container.style.height = `${contDim}px`;
     let divs = createGrid(INIT_SIZE, contDim, container);
     
+    container.addEventListener("mouseover",changeGridColour)
 
 }
 
@@ -20,11 +21,15 @@ function createGrid(elementNo, containerDim, containerRef) {
         divDim = containerDim/elementNo;
         divArray[i].style.height = `${(Math.floor(containerDim/elementNo))}px`;
         divArray[i].style.width = `${(Math.floor(containerDim/elementNo))}px`;
-        divArray[i].style.backgroundColor = "blue";  
+        divArray[i].style.backgroundColor = "rgb(240, 240, 240)";  
 
         containerRef.appendChild(divArray[i]);
 
     }
     return divArray;
+}
+
+function changeGridColour() {
+    event.target.style.backgroundColor = "blue";
 }
 load();
