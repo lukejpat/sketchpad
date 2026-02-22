@@ -5,13 +5,19 @@ html {
 *, *:before, *:after {
   box-sizing: inherit;
 }
-body {
+.body {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
 }
+
+.changeGrid {
+    margin: 20px;
+}
+
+
 .container {
     display: flex;
     flex-wrap: wrap;
