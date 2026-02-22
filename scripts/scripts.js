@@ -1,6 +1,7 @@
 function load() {
     const container = document.querySelector(".container");
-    container.textContent = "HelloWorlds";
+    container.style.width = "500px";
+    container.style.height = "500px";
 }
 
 load();
