@@ -16,9 +16,12 @@ function createGrid(elementNo, containerDim, containerRef) {
     let divArray = [];
     let divDim = 0;
     let elementDim = Math.floor(containerDim/elementNo);
+    containerDim = elementDim * elementNo;
     //Resize container to be flush with child elements to prevent mouseover event 
     // triggering on container. pixels are only integers, so if container is 
-    // slightly bigger then it gets hit too.
+    // slightly bigger then it gets hit too.`
+    containerRef.style.width = `${containerDim}px`;
+    containerRef.style.height = `${containerDim}px`;
     for (let i=0; i < elementNo**2; i++) {
         divRef = document.createElement("div");
         divArray.push(divRef);

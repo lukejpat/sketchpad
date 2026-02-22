@@ -17,6 +17,6 @@ body {
     flex-wrap: wrap;
     background-color: rgb(240, 240, 240);
     border-color: grey;
-    border-style: solid;
+    border-style: none;
 
 }
