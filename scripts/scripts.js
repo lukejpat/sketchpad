@@ -49,7 +49,7 @@ function changeGridSize(container, containerDim) {
     if (Number.isInteger(newGridSize)) {
         if (newGridSize <= 100 && newGridSize > 0) {
             clearGrid(container);
-            createGrid(newGridSize, containerDim, container, divArray);
+            createGrid(newGridSize, containerDim, container);
         }
     } else {
         prompt("Not a valid input")
